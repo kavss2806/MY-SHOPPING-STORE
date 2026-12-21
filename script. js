@@ -1,0 +1,93 @@
+let cart = [];
+let cartTotal = 0;
+
+// Add to Cart
+function addToCart(name, price) {
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    cartTotal += price;
+
+    document.getElementById("cartCount").innerText = cart.length;
+
+    alert(name + " added to your cart successfully!");
+}
+
+// Show Cart
+function showCart() {
+    if (cart.length === 0) {
+        alert("Your shopping cart is empty!");
+        return;
+    }
+
+    let message = "YOUR SHOPPING CART\n\n";
+
+    cart.forEach((item, index) => {
+        message += (index + 1) + ". " + item.name +
+                   " - ₹" + item.price + "\n";
+    });
+
+    message += "\nTotal Amount: ₹" + cartTotal;
+
+    alert(message);
+}
+
+// Wishlist
+function toggleWishlist(button) {
+    if (button.innerText === "♡") {
+        button.innerText = "♥";
+        button.style.color = "red";
+        alert("Added to Wishlist!");
+    } else {
+        button.innerText = "♡";
+        button.style.color = "black";
+        alert("Removed from Wishlist!");
+    }
+}
+
+// Search Products
+function searchProducts() {
+    let input = document.getElementById("searchInput")
+                      .value.toLowerCase();
+
+    let products = document.querySelectorAll(".product-card");
+
+    let found = false;
+
+    products.forEach(product => {
+        let name = product.querySelector("h4")
+                          .innerText.toLowerCase();
+
+        if (name.includes(input)) {
+            product.style.display = "block";
+            found = true;
+        } else {
+            product.style.display = "none";
+        }
+    });
+
+    if (!found) {
+        alert("No products found!");
+    }
+}
+
+// Shop Now
+function scrollToProducts() {
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// Newsletter
+function subscribe() {
+    let email = document.getElementById("emailInput").value;
+
+    if (email === "" || !email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email address!");
+    } else {
+        alert("Thank you for subscribing to ShopVista!");
+        document.getElementById("emailInput").value = "";
+    }
+}
