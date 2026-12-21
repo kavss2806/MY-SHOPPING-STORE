@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopVista - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="top-bar">
+    Free Shipping on Orders Above ₹999 | Easy Returns
+    <span>Track Order | Help | Contact</span>
+</div>
+
+<header class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-bag-shopping"></i>
+        ShopVista
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search for products...">
+        <button onclick="searchProducts()">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </div>
+
+    <div class="nav-icons">
+        <div>
+            <i class="fa-regular fa-user"></i>
+            <small>Login / Sign Up</small>
+        </div>
+
+        <div>
+            <i class="fa-regular fa-heart"></i>
+        </div>
+
+        <div onclick="showCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount">0</span>
+        </div>
+    </div>
+
+</header>
+
+<main>
+
+    <section class="main-layout">
+
+        <aside class="categories">
+
+            <h3>
+                <i class="fa-solid fa-bars"></i>
+                All Categories
+            </h3>
+
+            <ul>
+                <li>📱 Electronics</li>
+                <li>👗 Fashion & Clothing</li>
+                <li>🏠 Home & Living</li>
+                <li>💄 Beauty & Personal Care</li>
+                <li>⚽ Sports & Fitness</li>
+                <li>📚 Books & Stationery</li>
+                <li>🧸 Toys & Games</li>
+                <li>⋯ More Categories</li>
+            </ul>
+
+        </aside>
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <h1>Shop Smart<br>Live Better</h1>
+
+                <p>
+                    Discover amazing products<br>
+                    at unbeatable prices!
+                </p>
+
+                <button onclick="scrollToProducts()">
+                    Shop Now →
+                </button>
+            </div>
+
+            <div class="hero-image">
+                🛒
+            </div>
+
+            <div class="discount">
+                Up to<br>50% OFF
+            </div>
+
+        </section>
+
+    </section>
+
+    <section class="benefits">
+
+        <div>
+            🚚
+            <b>Free Shipping</b>
+            <small>On orders above ₹999</small>
+        </div>
+
+        <div>
+            🛡️
+            <b>Secure Payments</b>
+            <small>100% Secure</small>
+        </div>
+
+        <div>
+            🔄
+            <b>Easy Returns</b>
+            <small>Within 7 Days</small>
+        </div>
+
+        <div>
+            🎧
+            <b>24/7 Support</b>
+            <small>We're here to help</small>
+        </div>
+
+    </section>
+
+    <section class="products-section" id="products">
+
+        <div class="section-heading">
+            <h2>Featured Products</h2>
+            <a href="#products">View All →</a>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+            <div class="product-card">
+                <button class="wishlist" onclick="toggleWishlist(this)">♡</button>
+                <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400" alt="Wireless Earbuds">
+                <h4>Wireless Earbuds</h4>
+                <p class="price">₹1,999 <del>₹2,999</del></p>
+                <button class="cart-btn" onclick="addToCart('Wireless Earbuds',1999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <button class="wishlist" onclick="toggleWishlist(this)">♡</button>
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Smart Watch">
+                <h4>Smart Watch</h4>
+                <p class="price">₹2,499 <del>₹3,999</del></p>
+                <button class="cart-btn" onclick="addToCart('Smart Watch',2499)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <button class="wishlist" onclick="toggleWishlist(this)">♡</button>
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Running Shoes">
+                <h4>Running Shoes</h4>
+                <p class="price">₹1,799 <del>₹2,499</del></p>
+                <button class="cart-btn" onclick="addToCart('Running Shoes',1799)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <button class="wishlist" onclick="toggleWishlist(this)">♡</button>
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400" alt="Backpack">
+                <h4>Backpack</h4>
+                <p class="price">₹1,299 <del>₹1,999</del></p>
+                <button class="cart-btn" onclick="addToCart('Backpack',1299)">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <button class="wishlist" onclick="toggleWishlist(this)">♡</button>
+                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400" alt="Water Bottle">
+                <h4>Water Bottle</h4>
+                <p class="price">₹599 <del>₹899</del></p>
+                <button class="cart-btn" onclick="addToCart('Water Bottle',599)">Add to Cart</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="sale-banners">
+
+        <div class="sale fashion">
+            <h2>Fashion Sale</h2>
+            <h3>Flat 40% OFF</h3>
+            <button onclick="scrollToProducts()">Shop Fashion →</button>
+        </div>
+
+        <div class="sale home">
+            <h2>Home Essentials</h2>
+            <h3>Up to 60% OFF</h3>
+            <button onclick="scrollToProducts()">Shop Home →</button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <div class="footer-about">
+        <h2>🛍️ ShopVista</h2>
+        <p>Your One-Stop Shopping Destination</p>
+
+        <div class="social">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-youtube"></i>
+            <i class="fa-brands fa-x-twitter"></i>
+        </div>
+    </div>
+
+    <div>
+        <h4>Quick Links</h4>
+        <p>Home</p>
+        <p>About Us</p>
+        <p>Shop</p>
+        <p>Contact Us</p>
+        <p>FAQs</p>
+    </div>
+
+    <div>
+        <h4>Customer Support</h4>
+        <p>Help Center</p>
+        <p>Track Order</p>
+        <p>Returns & Refunds</p>
+        <p>Shipping Info</p>
+        <p>Terms & Conditions</p>
+    </div>
+
+    <div class="newsletter">
+        <h4>Newsletter</h4>
+        <p>Get the latest offers and updates!</p>
+        <input type="email" id="emailInput" placeholder="Enter your email">
+        <button onclick="subscribe()">Subscribe</button>
+    </div>
+
+    <div class="copyright">
+        © 2026 ShopVista. All rights reserved.
+        <span>Made with ❤️ for smart shoppers</span>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
